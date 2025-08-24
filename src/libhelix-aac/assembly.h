@@ -507,9 +507,11 @@ typedef long long Word64;
 static __inline__ int MULSHIFT32(int x, int y)
 {
     int z;
-
+#ifdef __riscv
+	asm volatile ("mulh %0, %1, %2" : "=r"(z): "r"(x), "r"(y));
+#else
     z = (Word64)x * (Word64)y >> 32;
-    
+#endif
 	return z;
 }
 
@@ -571,8 +573,20 @@ typedef union _U64 {
 
 static __inline Word64 MADD64(Word64 sum64, int x, int y)
 {
+#ifdef __riscv
+    unsigned int result_hi = 0;
+    unsigned int result_lo = 0;
+    asm volatile ("mulh %0, %1, %2" : "=r"(result_hi): "r"(x), "r"(y));
+    asm volatile ("mul  %0, %1, %2" : "=r"(result_lo): "r"(x), "r"(y));
+    
+    Word64 result = result_hi;
+    result <<= 32;
+    result += result_lo;
+    result += sum64;
+    return result;
+#else
 	sum64 += (Word64)x * (Word64)y;
-
+#endif
 	return sum64;
 }
 

@@ -51,7 +51,7 @@ class AACDecoderHelix : public CommonHelix {
   virtual void end() override {
     LOGD_HELIX( "end");
     if (decoder != nullptr) {
-      flush();
+      //flush();
       AACFreeDecoder(decoder);
       decoder = nullptr;
     }

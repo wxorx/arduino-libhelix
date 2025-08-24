@@ -63,7 +63,7 @@ class MP3DecoderHelix : public CommonHelix {
     LOGD_HELIX( "end");
 
     if (decoder != nullptr) {
-      flush();
+      //flush();
       MP3FreeDecoder(decoder);
       decoder = nullptr;
     }
